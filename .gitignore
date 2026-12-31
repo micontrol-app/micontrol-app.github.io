@@ -1,0 +1,43 @@
+# MICONTROL 2.0
+
+# Copias de seguridad y datos personales
+*.json
+!manifest.json
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.zip
+*.bak
+*.backup
+*.old
+
+# Carpetas privadas y respaldos
+backups/
+respaldos/
+privado/
+datos/
+exports/
+
+# Credenciales y configuraciones privadas
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Archivos temporales
+*.tmp
+*.log
+*.swp
+
+# Configuración del editor
+.vscode/
+.idea/
+node_modules/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

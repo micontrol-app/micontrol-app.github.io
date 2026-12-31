@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiControl | Control de gastos</title>
+
+    <!-- HOJA DE ESTILOS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CONFIGURACIÓN DE LA PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+
+<body>
+
+    <!-- MODO DE RECUPERACIÓN -->
+    <section id="mc-recuperacion" hidden aria-labelledby="mc-recuperacion-titulo">
+        <div class="mc-recuperacion-tarjeta">
+            <img src="icon-192.png" alt="MiControl" width="64" height="64">
+            <h1 id="mc-recuperacion-titulo" tabindex="-1">Modo de recuperación</h1>
+            <p>MiControl ha detectado un problema con tus datos guardados. Descarga los datos actuales antes de restaurar una copia de seguridad.</p>
+            <button type="button" id="mc-recuperacion-descargar">Descargar datos actuales</button>
+            <button type="button" id="mc-recuperacion-restaurar">Restaurar copia de seguridad</button>
+            <input type="file" id="mc-recuperacion-archivo" accept=".json,application/json" hidden>
+            <button type="button" id="mc-recuperacion-reintentar">Intentar nuevamente</button>
+            <p id="mc-recuperacion-estado" role="status" aria-live="polite"></p>
+            <small>Tus datos no se eliminarán automáticamente. Guarda los archivos en un lugar seguro.</small>
+        </div>
+    </section>
+
+
+    <!-- ENCABEZADO PRINCIPAL -->
+
+    <header class="encabezado">
+
+        <button id="abrir-menu" class="boton-icono" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <div class="marca">
+            <h1>MiControl</h1>
+            <p>Organiza tu dinero de forma sencilla</p>
+        </div>
+
+        <div class="opciones-superiores">
+
+            <button id="modo-oscuro" class="boton-icono" aria-label="Modo oscuro">
+                ☾
+            </button>
+
+            <button id="configuracion" class="boton-icono" aria-label="Configuración">
+                ⚙
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside id="menu-lateral" class="menu-lateral">
+
+        <button id="cerrar-menu" aria-label="Cerrar menú">
+            ✕
+        </button>
+
+        <!-- IDENTIDAD DE MICONTROL -->
+
+        <div class="marca-menu">
+            <img src="icon-192.png" alt="MiControl" class="logo-menu">
+
+            <div class="marca-menu-texto">
+                <h2>MiControl</h2>
+                <span>Gestión financiera</span>
+            </div>
+        </div>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+
+        <p class="titulo-navegacion">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion-lateral">
+
+            <button id="nav-resumen">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Resumen</span>
+            </button>
+
+            <button id="nav-movimientos">
+                <i data-lucide="arrow-left-right"></i>
+                <span>Movimientos</span>
+            </button>
+
+            <button id="nav-registrar" type="button">
+                <i data-lucide="circle-plus"></i>
+                <span>Registrar movimiento</span>
+            </button>
+
+            <button id="nav-presupuestos">
+                <i data-lucide="wallet"></i>
+                <span>Presupuestos</span>
+            </button>
+
+            <button id="nav-recurrentes" type="button">
+                <i data-lucide="repeat"></i>
+                <span>Recurrentes</span>
+            </button>
+
+            <button id="nav-metas" type="button">
+                <i data-lucide="target"></i>
+                <span>Metas de ahorro</span>
+            </button>
+
+            <button id="nav-categorias" type="button">
+                <i data-lucide="tags"></i>
+                <span>Categorías</span>
+            </button>
+
+            <button id="nav-estadisticas">
+                <i data-lucide="chart-no-axes-column"></i>
+                <span>Estadísticas</span>
+            </button>
+
+            <button id="nav-exportar">
+                <i data-lucide="download"></i>
+                <span>Exportar</span>
+            </button>
+
+            <button id="nav-informes" type="button">
+                <i data-lucide="file-text"></i>
+                <span>Informes financieros</span>
+            </button>
+
+            <button id="nav-configuracion">
+                <i data-lucide="settings"></i>
+                <span>Configuración</span>
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <div id="fondo-menu"></div>
+
+    <!-- PANEL DE CONFIGURACIÓN -->
+
+    <div id="fondo-configuracion" class="fondo-configuracion">
+
+        <section class="panel-configuracion">
+
+            <div class="cabecera-configuracion">
+
+                <h2>⚙ Configuración</h2>
+
+                <button id="cerrar-configuracion" aria-label="Cerrar configuración">
+                    ✕
+                </button>
+
+            </div>
+
+            <h3>Apariencia</h3>
+
+            <div class="ajuste">
+
+                <div>
+                    <strong>Modo oscuro</strong>
+                    <p>Cambia la apariencia de MiControl.</p>
+                </div>
+
+                <input type="checkbox" id="ajuste-tema" aria-label="Modo oscuro">
+
+            </div>
+
+            <h3>Preferencias</h3>
+
+            <div class="ajuste">
+
+                <div>
+                    <strong>Moneda</strong>
+                    <p>Selecciona tu moneda principal.</p>
+                </div>
+
+                <select id="ajuste-moneda" class="campo-base" aria-label="Moneda principal">
+                    <option value="EUR">EUR (€)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="PEN">PEN (S/)</option>
+                    <option value="GBP">GBP (£)</option>
+                </select>
+
+            </div>
+
+            <!-- MENÚ COMPACTO DE GESTIÓN FINANCIERA -->
+
+            <button type="button" id="volver-ajustes" class="boton-base boton-secundario" hidden>
+                <i data-lucide="arrow-left"></i>
+                <span>Volver a Ajustes</span>
+            </button>
+            <div class="menu-gestion">
+
+                <h3>Gestión financiera</h3>
+
+                <div class="grupo-ajustes">
+
+                    <button type="button" id="abrir-ajuste-presupuesto" class="opcion-ajuste">
+
+                        <i data-lucide="wallet"></i>
+
+                        <span class="informacion-ajuste">
+                            Presupuesto mensual
+                            <small id="presupuesto-actual-ajustes"></small>
+                        </span>
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="ajustes-presupuesto">
+
+                <h3>Gestión financiera</h3>
+
+                <div class="tarjeta-ajuste-presupuesto">
+
+                    <h4>Presupuesto mensual</h4>
+
+                    <p>Establece tu límite de gastos mensual.</p>
+
+                    <label for="ajuste-presupuesto" class="etiqueta-campo">
+                        Límite mensual
+                    </label>
+
+                    <input type="number" id="ajuste-presupuesto" class="campo-base" placeholder="Ej. 1000" min="1" max="999999.99"
+                        step="0.01">
+
+                    <button type="button" id="guardar-ajuste-presupuesto" class="boton-base boton-primario">
+                        Guardar presupuesto
+                    </button>
+
+                </div>
+
+            </div>
+
+            <h3>Almacenamiento y datos</h3>
+            <div class="avisos-privacidad">
+                <div class="aviso-privacidad">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <div>
+                        <strong>Privacidad de tus datos</strong>
+                        <p>Tus registros se guardan en este navegador, sin cifrado adicional ni sincronización automática.</p>
+                    </div>
+                </div>
+                <div class="aviso-privacidad">
+                    <i data-lucide="info" aria-hidden="true"></i>
+                    <div>
+                        <strong>Protege tu información</strong>
+                        <p>Haz copias periódicas y guarda tus archivos en un lugar seguro. Borrar los datos del navegador puede eliminar tus registros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="crear-copia">
+                ↓ Crear copia de seguridad
+            </button>
+
+            <button id="importar-copia">
+                ↑ Importar copia de seguridad
+            </button>
+
+            <button type="button" id="exportar-ajustes">
+                <i data-lucide="file-spreadsheet"></i>
+                <span>Exportar a Excel</span>
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+            <input type="file" id="archivo-copia" accept=".json" hidden>
+
+            <h3>Privacidad</h3>
+            <a class="enlace-politica" href="privacidad.html">
+    <i data-lucide="shield-check" aria-hidden="true"></i>
+    <span>Política de privacidad</span>
+    <i data-lucide="chevron-right" aria-hidden="true"></i>
+</a>
+
+            <div class="version-app">
+
+                <h4>MiControl</h4>
+                <p>Versión 2.0</p>
+                <p>Tu dinero, bajo control.</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <main class="contenedor">
+
+    <!-- RESUMEN FINANCIERO -->
+
+        <h2>Resumen financiero</h2>
+
+        <section class="tarjetas">
+
+            <article class="tarjeta tarjeta-ingresos">
+                <div class="icono-tarjeta">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <h3>Ingresos totales</h3>
+                <p id="ingresos">0,00 €</p>
+            </article>
+
+            <article class="tarjeta tarjeta-gastos">
+                <div class="icono-tarjeta">
+                    <i data-lucide="trending-down"></i>
+                </div>
+                <h3>Gastos totales</h3>
+                <p id="gastos">0,00 €</p>
+            </article>
+
+            <article class="tarjeta tarjeta-saldo-total">
+                <div class="icono-tarjeta">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <h3>Saldo total</h3>
+                <p id="saldo-total">0,00 €</p>
+            </article>
+
+            <article class="tarjeta tarjeta-reservado">
+                <div class="icono-tarjeta">
+                    <i data-lucide="piggy-bank"></i>
+                </div>
+                <h3>Dinero reservado</h3>
+                <p id="dinero-reservado">0,00 €</p>
+            </article>
+
+            <article class="tarjeta tarjeta-saldo-disponible">
+                <div class="icono-tarjeta">
+                    <i data-lucide="credit-card"></i>
+                </div>
+                <h3>Saldo disponible</h3>
+                <p id="saldo">0,00 €</p>
+
+                <span id="estado-saldo" class="estado-saldo"></span>
+
+                <small>
+                    Dinero disponible después de reservar tus ahorros.
+                </small>
+                <div class="balance-movil">
+
+                    <div class="balance-movil-item">
+                        <span>
+                            <i data-lucide="trending-up"></i>
+                            Ingresos
+                        </span>
+                        <strong id="ingresos-movil">0,00 €</strong>
+                    </div>
+
+                    <div class="balance-movil-item">
+                        <span>
+                            <i data-lucide="trending-down"></i>
+                            Gastos
+                        </span>
+                        <strong id="gastos-movil">0,00 €</strong>
+                    </div>
+
+                </div>
+            </article>
+
+        </section>
+
+        <!-- PRESUPUESTO MENSUAL -->
+
+        <section class="presupuesto">
+
+            <h2 class="titulo-presupuesto-mensual">
+                <i data-lucide="wallet"></i>
+                <span>Presupuesto mensual</span>
+            </h2>
+
+            <label id="etiqueta-presupuesto" for="limite-presupuesto" class="etiqueta-campo">
+                Establecer presupuesto (€)
+            </label>
+
+            <input type="number" id="limite-presupuesto" class="campo-base" placeholder="Ej. 500" min="1" max="999999.99" step="0.01">
+
+            <button id="guardar-presupuesto" class="boton-base boton-primario">
+                Guardar presupuesto
+            </button>
+
+            <div class="resumen-presupuesto">
+
+                <p>Total gastado:
+                    <strong id="presupuesto-gastado">0 €</strong>
+                </p>
+
+                <p>Dinero disponible:
+                    <strong id="presupuesto-disponible">0 €</strong>
+                </p>
+
+            </div>
+
+            <div class="barra-presupuesto">
+                <div id="progreso-presupuesto"></div>
+            </div>
+
+            <p id="porcentaje-presupuesto">0% utilizado</p>
+            <div class="limite-presupuesto-resumen">
+                <span>Límite mensual</span>
+                <strong id="limite-presupuesto-visual">0,00 €</strong>
+            </div>
+
+        </section>
+        <!-- PRESUPUESTOS POR CATEGORÍA -->
+
+        <section class="presupuestos-categorias">
+
+            <div class="cabecera-presupuestos">
+                <h2>Presupuestos por categoría</h2>
+
+                <button id="abrir-presupuesto-categoria" type="button" class="boton-base boton-primario boton-compacto"
+                    aria-label="Añadir presupuesto">
+                    <i data-lucide="plus"></i>
+                </button>
+            </div>
+
+            <div id="lista-presupuestos-categorias">
+                <p class="sin-presupuestos">
+                    Todavía no tienes presupuestos por categoría.
+                </p>
+            </div>
+            <!-- FORMULARIO DE PRESUPUESTO POR CATEGORÍA -->
+
+            <form id="formulario-presupuesto-categoria" hidden>
+
+                <h3 id="titulo-presupuesto-categoria">
+                    Nuevo presupuesto
+                </h3>
+
+                <label for="categoria-presupuesto" class="etiqueta-campo">
+                    Categoría de gasto
+                </label>
+
+                <select id="categoria-presupuesto" class="campo-base" required>
+                </select>
+
+                <label for="limite-presupuesto-categoria" class="etiqueta-campo">
+                    Límite mensual
+                </label>
+
+                <input type="number" id="limite-presupuesto-categoria" class="campo-base" placeholder="Ej. 300"
+                    min="0.01" max="999999.99" step="0.01" required>
+
+                <p class="info-presupuesto-categoria">
+                    El presupuesto se renovará cada mes.
+                </p>
+
+                <button type="submit" id="guardar-presupuesto-categoria" class="boton-base boton-primario">
+                    Guardar presupuesto
+                </button>
+
+                <button type="button" id="cancelar-presupuesto-categoria" class="boton-base boton-secundario">
+                    Cancelar
+                </button>
+
+            </form>
+        </section>
+
+        <!-- MOVIMIENTOS RECURRENTES -->
+
+        <section class="movimientos-recurrentes">
+
+            <div class="cabecera-recurrentes">
+
+                <h2>Movimientos recurrentes</h2>
+
+                <button id="abrir-recurrente" type="button" class="boton-base boton-primario boton-compacto"
+                    aria-label="Añadir movimiento recurrente">
+                    <i data-lucide="plus"></i>
+                </button>
+
+            </div>
+
+            <p class="info-recurrentes">
+                Automatiza tus ingresos y gastos habituales.
+            </p>
+
+            <div id="lista-recurrentes">
+
+                <p class="sin-recurrentes">
+                    Todavía no tienes movimientos recurrentes.
+                </p>
+
+            </div>
+            <form id="formulario-recurrente" hidden>
+
+                <h3 id="titulo-recurrente">
+                    Nuevo movimiento recurrente
+                </h3>
+
+                <label for="descripcion-recurrente" class="etiqueta-campo">
+                    Descripción
+                </label>
+
+                <input type="text" id="descripcion-recurrente" class="campo-base" placeholder="Ej. Netflix"
+                    maxlength="100" required>
+
+                <label for="cantidad-recurrente" class="etiqueta-campo">
+                    Cantidad
+                </label>
+
+                <input type="number" id="cantidad-recurrente" class="campo-base" min="0.01" max="999999.99" step="0.01"
+                    placeholder="0,00" required>
+
+                <label for="tipo-recurrente" class="etiqueta-campo">
+                    Tipo
+                </label>
+
+                <select id="tipo-recurrente" class="campo-base">
+                    <option value="gasto">Gasto</option>
+                    <option value="ingreso">Ingreso</option>
+                </select>
+
+                <label for="categoria-recurrente" class="etiqueta-campo">
+                    Categoría
+                </label>
+
+                <select id="categoria-recurrente" class="campo-base" required>
+                </select>
+
+                <label for="frecuencia-recurrente" class="etiqueta-campo">
+                    Frecuencia
+                </label>
+
+                <select id="frecuencia-recurrente" class="campo-base">
+                    <option value="diaria">Diaria</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensual" selected>Mensual</option>
+                    <option value="anual">Anual</option>
+                </select>
+
+                <label for="fecha-recurrente" class="etiqueta-campo">
+                    Fecha de inicio
+                </label>
+
+                <input type="date" id="fecha-recurrente" class="campo-base" required>
+
+                <button type="submit" id="guardar-recurrente" class="boton-base boton-primario">
+                    Guardar movimiento recurrente
+                </button>
+
+                <button type="button" id="cancelar-recurrente" class="boton-base boton-secundario">
+                    Cancelar
+                </button>
+
+            </form>
+        </section>
+
+        <!-- ACTIVIDAD RECIENTE -->
+
+        <section class="actividad-reciente">
+
+            <div class="cabecera-actividad">
+                <h2>Actividad reciente</h2>
+
+                <button id="ver-historial" type="button">
+                    Ver todo
+                </button>
+            </div>
+
+            <div id="lista-recientes"></div>
+
+        </section>
+
+        <!-- CENTRO DE ESTADÍSTICAS -->
+
+        <section class="graficos">
+
+            <div class="menu-estadisticas">
+
+                <h2>Estadísticas</h2>
+                <p>Conoce mejor tus finanzas</p>
+
+                <button type="button" class="opcion-estadistica" data-estadistica="ingresos">
+                    <i data-lucide="wallet"></i>
+                    <div>
+                        <strong>Ingresos por categoría</strong>
+                        <span>Descubre de dónde viene tu dinero</span>
+                    </div>
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <button type="button" class="opcion-estadistica" data-estadistica="gastos">
+                    <i data-lucide="chart-pie"></i>
+                    <div>
+                        <strong>Gastos por categoría</strong>
+                        <span>Descubre en qué gastas tu dinero</span>
+                    </div>
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <button type="button" class="opcion-estadistica" data-estadistica="comparacion">
+                    <i data-lucide="chart-column"></i>
+                    <div>
+                        <strong>Comparación mensual</strong>
+                        <span>Compara tus gastos entre meses</span>
+                    </div>
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <button type="button" class="opcion-estadistica" data-estadistica="evolucion">
+                    <i data-lucide="trending-up"></i>
+                    <div>
+                        <strong>Evolución financiera</strong>
+                        <span>Consulta tu progreso financiero</span>
+                    </div>
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+            </div>
+
+            <div class="contenido-estadisticas">
+
+                <button type="button" id="volver-estadisticas" class="boton-base boton-secundario">
+                    <i data-lucide="arrow-left"></i>
+                    Volver a Estadísticas
+                </button>
+
+                <article class="grafico panel-estadistica" id="estadistica-ingresos">
+                    <h3>Ingresos por categoría</h3>
+                    <canvas id="grafico-balance"></canvas>
+                </article>
+
+                <article class="grafico panel-estadistica" id="estadistica-gastos">
+                    <h3>Gastos por categoría</h3>
+                    <canvas id="grafico-categorias"></canvas>
+                </article>
+
+                <article class="grafico panel-estadistica" id="estadistica-comparacion">
+
+                    <h3>Comparación mensual</h3>
+
+                    <p class="descripcion-comparacion">
+                        Compara tus gastos y analiza tus hábitos financieros.
+                    </p>
+
+                    <!-- SELECTORES DE MES Y AÑO -->
+
+                    <div class="filtros-comparacion">
+
+                        <div>
+                            <label for="comparacion-mes" class="etiqueta-campo">
+                                Mes
+                            </label>
+
+                            <select id="comparacion-mes" class="campo-base">
+                                <option value="1">Enero</option>
+                                <option value="2">Febrero</option>
+                                <option value="3">Marzo</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Mayo</option>
+                                <option value="6">Junio</option>
+                                <option value="7">Julio</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Septiembre</option>
+                                <option value="10">Octubre</option>
+                                <option value="11">Noviembre</option>
+                                <option value="12">Diciembre</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="comparacion-anio" class="etiqueta-campo">
+                                Año
+                            </label>
+
+                            <select id="comparacion-anio" class="campo-base"></select>
+                        </div>
+
+                    </div>
+
+                    <!-- TARJETAS DE COMPARACIÓN -->
+
+                    <div class="tarjetas-comparacion">
+
+                        <div class="tarjeta-comparacion">
+                            <span id="nombre-mes-anterior">Mes anterior</span>
+                            <strong id="gasto-mes-anterior">—</strong>
+                            <small>Mes anterior</small>
+                        </div>
+
+                        <div class="tarjeta-comparacion">
+                            <span id="nombre-mes-actual">Mes seleccionado</span>
+                            <strong id="gasto-mes-actual">—</strong>
+                            <small>Mes seleccionado</small>
+                        </div>
+
+                    </div>
+
+                    <!-- DIFERENCIA MENSUAL -->
+
+                    <div class="diferencia-comparacion">
+
+                        <span>Diferencia mensual</span>
+
+                        <div class="resultado-comparacion">
+                            <strong id="diferencia-mensual">—</strong>
+                            <span id="porcentaje-comparacion">—</span>
+                        </div>
+
+                        <p id="mensaje-comparacion"></p>
+
+                    </div>
+
+                    <!-- GRÁFICO DE BARRAS -->
+
+                    <div class="contenedor-grafico-comparacion">
+
+                        <h4>Comparación de gastos</h4>
+
+                        <canvas id="grafico-comparacion"></canvas>
+
+                    </div>
+
+                </article>
+
+                <article class="grafico panel-estadistica" id="estadistica-evolucion">
+
+                    <h3>Evolución financiera</h3>
+
+                    <p class="descripcion-evolucion">
+                        Consulta cómo evoluciona tu situación financiera
+                        a lo largo del tiempo.
+                    </p>
+
+                    <!-- SELECTOR DE PERIODO -->
+
+                    <div class="filtro-evolucion">
+
+                        <label for="periodo-evolucion" class="etiqueta-campo">
+                            Periodo
+                        </label>
+
+                        <select id="periodo-evolucion" class="campo-base">
+                            <option value="3">Últimos 3 meses</option>
+                            <option value="6" selected>Últimos 6 meses</option>
+                            <option value="12">Últimos 12 meses</option>
+                            <option value="todos">Todo el historial</option>
+                        </select>
+
+                    </div>
+
+                    <!-- TARJETAS FINANCIERAS -->
+
+                    <div class="tarjetas-evolucion">
+
+                        <div class="tarjeta-evolucion evolucion-ingresos">
+                            <span>Ingresos del periodo</span>
+                            <strong id="ingresos-evolucion">—</strong>
+                        </div>
+
+                        <div class="tarjeta-evolucion evolucion-gastos">
+                            <span>Gastos del periodo</span>
+                            <strong id="gastos-evolucion">—</strong>
+                        </div>
+
+                        <div class="tarjeta-evolucion evolucion-balance">
+                            <span>Balance del periodo</span>
+                            <strong id="balance-evolucion">—</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- GRÁFICO DE EVOLUCIÓN -->
+
+                    <div class="contenedor-grafico-evolucion">
+
+                        <h4>Evolución del saldo</h4>
+
+                        <canvas id="grafico-evolucion"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- REGISTRO DE MOVIMIENTOS -->
+
+        <section class="formulario">
+
+            <h2>Registrar movimiento</h2>
+
+            <form id="formulario">
+
+                <!-- TIPO DE MOVIMIENTO -->
+
+                <div class="grupo-campo">
+
+                    <div class="cabecera-tipo-movimiento">
+
+                        <label for="tipo" class="etiqueta-campo">
+                            Tipo de movimiento
+                        </label>
+
+                        <button type="button" id="anadir-categoria-movimiento" class="boton-nueva-categoria">
+
+                            <i data-lucide="plus"></i>
+                            Añadir categoría
+
+                        </button>
+
+                    </div>
+
+                    <select id="tipo" class="campo-base" hidden>
+                        <option value="ingreso">Ingreso</option>
+                        <option value="gasto" selected>Gasto</option>
+                    </select>
+
+                    <div class="selector-tipo-movimiento">
+
+                        <button type="button" class="opcion-tipo" data-tipo="ingreso" aria-pressed="false">
+                            <i data-lucide="arrow-down-left"></i>
+                            Ingreso
+                        </button>
+
+                        <button type="button" class="opcion-tipo activo" data-tipo="gasto" aria-pressed="true">
+                            <i data-lucide="arrow-up-right"></i>
+                            Gasto
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="grupo-campo">
+
+                    <label for="buscar-categoria-movimiento" class="etiqueta-campo">
+                        Categoría
+                    </label>
+
+                    <select id="categoria" class="campo-base" hidden>
+                    </select>
+
+                    <div class="buscador-categoria-movimiento">
+
+                        <div class="entrada-categoria">
+
+                            <input type="text" id="buscar-categoria-movimiento" class="campo-base"
+                                placeholder="Escribe o busca una categoría..." autocomplete="off">
+
+                            <button type="button" id="desplegar-categorias-movimiento" aria-label="Mostrar categorías"
+                                aria-expanded="false">
+
+                                <i data-lucide="chevron-down"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div id="opciones-categoria-movimiento" class="opciones-categoria-movimiento" hidden>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CANTIDAD -->
+
+                <div class="grupo-campo">
+
+                    <label for="cantidad" id="etiqueta-cantidad" class="etiqueta-campo">
+                        Cantidad (€)
+                    </label>
+
+                    <input type="number" id="cantidad" class="campo-base" placeholder="0,00" min="0.01" max="999999.99" step="0.01"
+                        required>
+
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+
+                <div class="grupo-campo">
+
+                    <label for="descripcion" class="etiqueta-campo">
+                        Descripción
+                        <span class="texto-opcional">Opcional</span>
+                    </label>
+
+                    <input type="text" id="descripcion" class="campo-base" placeholder="Añadir una descripción"
+                        maxlength="100">
+
+                    <small class="ayuda-descripcion">
+                        Si se deja vacía, se utilizará el nombre de la categoría.
+                    </small>
+
+                </div>
+
+                <!-- FECHA Y HORA -->
+
+                <div class="campo-fecha-hora">
+
+                    <div class="grupo-campo">
+
+                        <label for="fecha-movimiento" class="etiqueta-campo">
+                            Fecha
+                        </label>
+
+                        <input type="date" id="fecha-movimiento" class="campo-base" required>
+
+                    </div>
+
+                    <div class="grupo-campo">
+
+                        <label for="hora-movimiento" class="etiqueta-campo">
+                            Hora
+                        </label>
+
+                        <input type="time" id="hora-movimiento" class="campo-base">
+
+                    </div>
+
+                </div>
+
+                <button type="submit" id="guardar-movimiento" class="boton-base boton-primario">
+                    Añadir movimiento
+                </button>
+
+                <button type="button" id="cancelar-edicion" class="boton-base boton-secundario" hidden>
+                    Cancelar edición
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- HISTORIAL DE MOVIMIENTOS -->
+
+        <section class="movimientos">
+
+            <div class="encabezado-historial">
+
+                <h2>Historial de movimientos</h2>
+
+                <button id="exportar-excel" type="button" class="boton-base boton-exportacion">
+                    Exportar a Excel
+                </button>
+
+            </div>
+            <div class="buscador">
+
+                <input type="search" id="buscar-movimiento" class="campo-base" aria-label="Buscar movimiento"
+                    placeholder="Buscar movimiento...">
+
+            </div>
+            <div class="filtros">
+                <select id="filtro-tipo" class="campo-base" aria-label="Filtrar por tipo de movimiento">
+                    <option value="todos">Todos los tipos</option>
+                    <option value="ingreso">Solo ingresos</option>
+                    <option value="gasto">Solo gastos</option>
+                </select>
+                <select id="filtro-categoria" class="campo-base" aria-label="Filtrar por categoría">
+                    <option value="todas">Categorías</option>
+                    <option value="Alimentación">Alimentación</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Estudios">Estudios</option>
+                    <option value="Ocio">Ocio</option>
+                    <option value="Compras">Compras</option>
+                    <option value="Otros">Otros</option>
+                </select>
+                <select id="filtro-mes" class="campo-base" aria-label="Filtrar por mes">
+                    <option value="todos">Todos los meses</option>
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+
+                <select id="filtro-anio" class="campo-base" aria-label="Filtrar por año">
+                    <option value="todos">Todos los años</option>
+                </select>
+            </div>
+
+            <div id="lista-movimientos">
+                <p>Todavía no tienes movimientos registrados.</p>
+            </div>
+
+        </section>
+
+        <!-- METAS DE AHORRO -->
+
+        <section class="metas-ahorro" style="display: none;">
+
+            <div class="cabecera-metas">
+
+                <h2>Metas de ahorro</h2>
+
+                <button type="button" id="abrir-meta" class="boton-base boton-primario">
+                    <i data-lucide="plus"></i>
+                    Nueva meta
+                </button>
+
+            </div>
+
+            <p class="descripcion-metas">
+                Organiza tus objetivos y controla tu progreso.
+            </p>
+
+            <!-- RESUMEN DE AHORROS -->
+
+            <div class="resumen-metas">
+
+                <div class="tarjeta-resumen-meta">
+                    <span>Total ahorrado</span>
+                    <strong id="total-ahorrado">0,00 €</strong>
+                </div>
+
+                <div class="tarjeta-resumen-meta">
+                    <span>Metas activas</span>
+                    <strong id="total-metas-activas">0</strong>
+                </div>
+
+                <div class="tarjeta-resumen-meta">
+                    <span>Metas completadas</span>
+                    <strong id="total-metas-completadas">0</strong>
+                </div>
+
+            </div>
+
+            <!-- FORMULARIO DE METAS DE AHORRO -->
+
+            <form id="formulario-meta" hidden>
+
+                <h3 id="titulo-formulario-meta">
+                    Nueva meta de ahorro
+                </h3>
+
+                <label for="nombre-meta" class="etiqueta-campo">
+                    Nombre de la meta
+                </label>
+
+                <input type="text" id="nombre-meta" class="campo-base" placeholder="Ej. Nuevo ordenador" maxlength="50"
+                    required>
+
+                <label for="objetivo-meta" class="etiqueta-campo">
+                    Cantidad objetivo
+                </label>
+
+                <input type="number" id="objetivo-meta" class="campo-base" placeholder="Ej. 1000" min="0.01" max="999999.99" step="0.01"
+                    required>
+
+                <label for="ahorro-inicial-meta" class="etiqueta-campo">
+                    Ahorro inicial
+                </label>
+
+                <input type="number" id="ahorro-inicial-meta" class="campo-base" min="0" max="999999.99" step="0.01" value="0">
+
+                <label for="fecha-meta" class="etiqueta-campo">
+                    Fecha límite (opcional)
+                </label>
+
+                <input type="date" id="fecha-meta" class="campo-base">
+
+                <label for="icono-meta" class="etiqueta-campo">
+                    Icono de la meta
+                </label>
+
+                <select id="icono-meta" class="campo-base">
+                    <option value="target">Objetivo general</option>
+                    <option value="laptop">Tecnología</option>
+                    <option value="plane">Viajes</option>
+                    <option value="car">Vehículo</option>
+                    <option value="house">Vivienda</option>
+                    <option value="graduation-cap">Estudios</option>
+                    <option value="shield-check">Emergencias</option>
+                    <option value="gift">Regalos</option>
+                    <option value="shopping-bag">Compras</option>
+                </select>
+
+                <button type="submit" id="guardar-meta" class="boton-base boton-primario">
+                    Crear meta
+                </button>
+
+                <button type="button" id="cancelar-meta" class="boton-base boton-secundario">
+                    Cancelar
+                </button>
+
+            </form>
+
+            <!-- LISTA DE METAS -->
+             
+            <div id="lista-metas">
+
+                <div class="sin-metas">
+
+                    <i data-lucide="target"></i>
+
+                    <h3>Todavía no tienes metas de ahorro</h3>
+
+                    <p>
+                        Crea tu primera meta y empieza a ahorrar
+                        para tus objetivos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CENTRO DE CATEGORÍAS -->
+
+        <section class="pantalla-categorias" style="display: none;">
+
+            <div class="cabecera-categorias">
+
+                <h2>Categorías</h2>
+
+                <button type="button" id="abrir-nueva-categoria" class="boton-base boton-primario">
+
+                    <i data-lucide="plus"></i>
+                    Nueva categoría
+
+                </button>
+
+            </div>
+
+            <p class="descripcion-categorias">
+                Organiza tus categorías de ingresos y gastos.
+            </p>
+
+            <div class="resumen-categorias">
+
+                <article class="tarjeta-resumen-categoria">
+                    <i data-lucide="trending-up"></i>
+                    <span>Categorías de ingresos</span>
+                    <strong id="total-categorias-ingresos">0</strong>
+                </article>
+
+                <article class="tarjeta-resumen-categoria">
+                    <i data-lucide="trending-down"></i>
+                    <span>Categorías de gastos</span>
+                    <strong id="total-categorias-gastos">0</strong>
+                </article>
+
+            </div>
+
+            <div id="contenedor-categorias">
+
+                <div id="lista-categorias"></div>
+
+            </div>
+        </section>
+
+        <!-- MENÚ MÁS PARA MÓVILES -->
+
+        <section class="menu-mas" style="display: none;">
+
+            <h2>Más</h2>
+
+            <p class="descripcion-menu-mas">
+                Herramientas y preferencias
+            </p>
+
+            <div class="opciones-menu-mas">
+                <button type="button" id="mas-presupuestos" class="opcion-mas">
+
+                    <i data-lucide="wallet"></i>
+
+                    <div>
+                        <strong>Presupuestos</strong>
+                        <span>Controla tus límites de gastos</span>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+                <button type="button" id="mas-recurrentes" class="opcion-mas">
+
+                    <i data-lucide="repeat"></i>
+
+                    <div>
+                        <strong>Movimientos recurrentes</strong>
+                        <span>Administra tus ingresos y gastos habituales</span>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+                <button type="button" id="mas-metas" class="opcion-mas">
+
+                    <i data-lucide="target"></i>
+
+                    <div>
+                        <strong>Metas de ahorro</strong>
+                        <span>Organiza tus objetivos financieros</span>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+                <button type="button" id="mas-categorias" class="opcion-mas">
+
+                    <i data-lucide="tags"></i>
+
+                    <div>
+                        <strong>Categorías</strong>
+                        <span>Administra tus categorías de ingresos y gastos</span>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+                <button type="button" id="mas-informes" class="opcion-mas">
+                    <i data-lucide="file-text"></i>
+                    <div>
+                        <strong>Informes financieros</strong>
+                        <span>Genera y descarga informes en PDF</span>
+                    </div>
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <button type="button" id="mas-configuracion" class="opcion-mas">
+
+                    <i data-lucide="settings"></i>
+
+                    <div>
+                        <strong>Configuración</strong>
+                        <span>Personaliza MiControl</span>
+                    </div>
+
+                    <i data-lucide="chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMES FINANCIEROS -->
+
+        <section class="informes-financieros" style="display: none;">
+
+            <div class="cabecera-informes">
+                <i data-lucide="file-text"></i>
+                <h2>Informes financieros</h2>
+            </div>
+
+            <p class="descripcion-informes">
+                Genera informes personalizados sobre tus finanzas.
+            </p>
+
+            <form id="formulario-informe">
+
+                <!-- PERIODO DEL INFORME -->
+
+                <div class="tarjeta-informe">
+
+                    <h3>
+                        <i data-lucide="calendar"></i>
+                        Periodo del informe
+                    </h3>
+
+                    <label for="periodo-informe" class="etiqueta-campo">
+                        Selecciona un periodo
+                    </label>
+
+                    <select id="periodo-informe" class="campo-base">
+                        <option value="semanal">Semanal</option>
+                        <option value="mensual" selected>Mensual</option>
+                        <option value="anual">Anual</option>
+                        <option value="todos">Todo el historial</option>
+                        <option value="personalizado">Personalizado</option>
+                    </select>
+
+                    <div id="fechas-informe">
+
+                        <label for="informe-desde" class="etiqueta-campo">
+                            Desde
+                        </label>
+
+                        <input type="date" id="informe-desde" class="campo-base">
+
+                        <label for="informe-hasta" class="etiqueta-campo">
+                            Hasta
+                        </label>
+
+                        <input type="date" id="informe-hasta" class="campo-base">
+
+                    </div>
+
+                </div>
+
+                <!-- CONTENIDO DEL INFORME -->
+
+                <div class="tarjeta-informe">
+
+                    <h3>
+                        <i data-lucide="list-checks"></i>
+                        Contenido del informe
+                    </h3>
+
+                    <div class="acciones-contenido-informe">
+
+                        <button type="button" id="seleccionar-todo-informe" class="boton-base boton-secundario">
+                            <i data-lucide="check-square"></i>
+                            Seleccionar todo
+                        </button>
+
+                        <button type="button" id="desmarcar-todo-informe" class="boton-base boton-secundario">
+                            <i data-lucide="square"></i>
+                            Desmarcar todo
+                        </button>
+
+                    </div>
+
+                    <p id="contador-contenido-informe" class="contador-contenido-informe" aria-live="polite">
+                        7 de 7 apartados seleccionados
+                    </p>
+
+                    <div class="barra-contenido-informe">
+                        <div id="progreso-contenido-informe"></div>
+                    </div>
+
+                    <div class="opciones-informe">
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="resumen" checked>
+                            Resumen financiero
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="graficos" checked>
+                            Gráficos y estadísticas
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="presupuesto" checked>
+                            Presupuesto mensual
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="categorias" checked>
+                            Presupuestos por categoría
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="metas" checked>
+                            Metas de ahorro
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="recurrentes" checked>
+                            Movimientos recurrentes
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="contenido-informe" value="historial" checked>
+                            Historial de movimientos
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" id="generar-informe" class="boton-base boton-primario">
+                    <i data-lucide="download"></i>
+                    Generar informe PDF
+                </button>
+
+                <p class="privacidad-informe">
+                    <i data-lucide="shield-check"></i>
+                    Tus datos permanecen en tu dispositivo.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR PARA MÓVILES -->
+
+    <nav class="navegacion-inferior">
+
+        <button class="nav-movil activo" data-pantalla="inicio">
+            <i data-lucide="house"></i>
+            <span>Inicio</span>
+        </button>
+
+        <button class="nav-movil" data-pantalla="movimientos">
+            <i data-lucide="list"></i>
+            <span>Historial</span>
+        </button>
+
+        <button class="nav-movil nav-agregar" data-pantalla="agregar">
+            <i data-lucide="circle-plus"></i>
+            <span>Añadir</span>
+        </button>
+
+        <button class="nav-movil" data-pantalla="estadisticas">
+            <i data-lucide="chart-pie"></i>
+            <span>Gráficos</span>
+        </button>
+
+        <button class="nav-movil" data-pantalla="mas">
+            <i data-lucide="ellipsis"></i>
+            <span>Más</span>
+        </button>
+
+    </nav>
+
+    <script src="libs/chart.umd.min.js"></script>
+    <script src="libs/xlsx.full.min.js"></script>
+    <script src="libs/lucide.min.js"></script>
+
+    <!-- VENTANA PARA CONFIRMAR ELIMINACIÓN -->
+
+    <div id="modal-eliminar" class="modal-eliminar" hidden>
+
+        <div class="modal-eliminar-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-eliminar">
+
+            <div class="modal-eliminar-icono">
+                <i data-lucide="trash-2"></i>
+            </div>
+
+            <h2 id="titulo-eliminar">
+                ¿Eliminar movimiento?
+            </h2>
+
+            <p>
+                Esta acción no se puede deshacer.
+                ¿Deseas continuar?
+            </p>
+
+            <div class="modal-eliminar-botones">
+
+                <button type="button" id="cancelar-eliminar">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-eliminar">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICACIONES DE MICONTROL -->
+
+    <div id="notificaciones" class="notificaciones" aria-live="polite">
+    </div>
+    <!-- MODAL DE RESTAURACIÓN -->
+
+    <div id="modal-restaurar" class="modal-eliminar" hidden>
+
+        <div class="modal-eliminar-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-restaurar">
+
+            <div class="modal-restaurar-icono">
+                <i data-lucide="archive-restore"></i>
+            </div>
+
+            <h2 id="titulo-restaurar">
+                Restaurar copia de seguridad
+            </h2>
+
+            <p>Se sustituirán los datos actuales por los incluidos en la copia.</p>
+
+            <ul class="lista-restauracion">
+                <li>Ingresos y gastos</li>
+                <li>Presupuesto mensual</li>
+                <li>Presupuestos por categoría</li>
+                <li>Movimientos recurrentes</li>
+                <li>Metas de ahorro</li>
+                <li>Categorías personalizadas</li>
+                <li>Moneda y apariencia</li>
+            </ul>
+
+            <div class="aviso-restauracion">
+                <i data-lucide="alert-triangle"></i>
+                Crea una copia de tus datos actuales antes de continuar.
+                Las copias antiguas sin metas o movimientos recurrentes
+                sustituirán esas listas por listas vacías.
+            </div>
+
+            <div class="modal-eliminar-botones">
+
+                <button type="button" id="cancelar-restaurar">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-restaurar">
+                    Restaurar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL ELIMINAR PRESUPUESTO -->
+
+    <div id="modal-eliminar-presupuesto" class="modal-confirmacion" hidden>
+
+        <div class="ventana-eliminar-presupuesto">
+
+            <div class="icono-eliminar-presupuesto">
+                <i data-lucide="trash-2"></i>
+            </div>
+
+            <h3>¿Eliminar presupuesto?</h3>
+
+            <p id="mensaje-eliminar-presupuesto"></p>
+
+            <div class="botones-eliminar-presupuesto">
+
+                <button type="button" id="cancelar-eliminar-presupuesto">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-eliminar-presupuesto">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL ELIMINAR MOVIMIENTO RECURRENTE -->
+
+    <div id="modal-eliminar-recurrente" class="modal-confirmacion" hidden>
+
+        <div class="ventana-eliminar-recurrente">
+
+            <div class="icono-eliminar-recurrente">
+                <i data-lucide="trash-2"></i>
+            </div>
+
+            <h3>¿Eliminar movimiento recurrente?</h3>
+
+            <p id="mensaje-eliminar-recurrente"></p>
+
+            <div class="botones-eliminar-recurrente">
+
+                <button type="button" id="cancelar-eliminar-recurrente">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-eliminar-recurrente">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONFIRMAR ELIMINACIÓN DE META -->
+
+    <div id="modal-eliminar-meta" class="modal-eliminar-meta" hidden>
+
+        <div class="contenido-eliminar-meta" role="dialog" aria-modal="true" aria-labelledby="titulo-eliminar-meta">
+
+            <div class="icono-eliminar-meta">
+                <i data-lucide="trash-2"></i>
+            </div>
+
+            <h3 id="titulo-eliminar-meta">
+                ¿Eliminar meta de ahorro?
+            </h3>
+
+            <p id="mensaje-eliminar-meta">
+                Esta acción no se puede deshacer.
+            </p>
+
+            <div class="botones-eliminar-meta">
+
+                <button type="button" id="cancelar-eliminar-meta">
+                    Cancelar
+                </button>
+
+                <button type="button" id="confirmar-eliminar-meta">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE NUEVA CATEGORÍA -->
+
+    <div id="modal-nueva-categoria" class="modal-nueva-categoria" hidden>
+
+        <div class="contenido-nueva-categoria" role="dialog" aria-modal="true" aria-labelledby="titulo-nueva-categoria">
+
+            <div class="cabecera-nueva-categoria">
+
+                <h3 id="titulo-nueva-categoria">
+                    Nueva categoría
+                </h3>
+
+                <button type="button" id="cerrar-nueva-categoria" aria-label="Cerrar ventana">
+                    <i data-lucide="x"></i>
+                </button>
+
+            </div>
+
+            <p class="info-nueva-categoria">
+                Personaliza la organización de tu dinero.
+            </p>
+
+            <div id="formulario-nueva-categoria">
+
+                <div class="nueva-categoria">
+                    <input type="text" id="nombre-categoria" class="campo-base"
+                        aria-label="Nombre de la nueva categoría" placeholder="Nueva categoría..." maxlength="30">
+                    <div class="tipo-nueva-categoria">
+                        <button type="button" id="categoria-ingreso" class="tipo-categoria" aria-pressed="false">
+                            Ingreso
+                        </button>
+                        <button type="button" id="categoria-gasto" class="tipo-categoria activo" aria-pressed="true">
+                            Gasto
+                        </button>
+                    </div>
+                    <button type="button" id="agregar-categoria" class="boton-base boton-primario">
+                        + Añadir categoría
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" id="cancelar-nueva-categoria" class="boton-base boton-secundario">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+    <!-- MODAL DE OPERACIONES DE AHORRO -->
+
+    <div id="modal-operacion-meta" class="modal-operacion-meta" hidden>
+
+        <div class="contenido-operacion-meta" role="dialog" aria-modal="true" aria-labelledby="titulo-operacion-meta">
+
+            <div id="icono-operacion-meta" class="icono-operacion-meta">
+
+                <i data-lucide="wallet"></i>
+
+            </div>
+
+            <h3 id="titulo-operacion-meta">
+                Añadir ahorro
+            </h3>
+
+            <p id="nombre-operacion-meta"></p>
+
+            <div class="saldo-operacion-meta">
+
+                <span>Actualmente ahorrado</span>
+
+                <strong id="saldo-operacion-meta">
+                    0,00 €
+                </strong>
+
+            </div>
+
+            <form id="formulario-operacion-meta">
+
+                <label for="cantidad-operacion-meta" class="etiqueta-campo">
+                    Cantidad
+                </label>
+
+                <input type="number" id="cantidad-operacion-meta" class="campo-base" placeholder="0,00" min="0.01" max="999999.99"
+                    step="0.01" required>
+
+                <p id="limite-operacion-meta"></p>
+
+                <div class="botones-operacion-meta">
+
+                    <button type="button" id="cancelar-operacion-meta">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="confirmar-operacion-meta">
+                        Confirmar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    <!-- 69.8 - VENTANA UNIVERSAL DE MICONTROL -->
+
+    <dialog id="modal-universal" class="modal-universal" aria-labelledby="titulo-modal-universal"
+        aria-describedby="mensaje-modal-universal">
+
+        <div class="cabecera-modal-universal">
+
+            <div id="icono-modal-universal" class="icono-modal-universal">
+                <i data-lucide="info"></i>
+            </div>
+
+            <button type="button" id="cerrar-modal-universal" aria-label="Cerrar ventana">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <h2 id="titulo-modal-universal"></h2>
+
+        <p id="mensaje-modal-universal"></p>
+
+        <div id="campo-modal-universal" hidden>
+
+            <label for="valor-modal-universal" class="etiqueta-campo">
+                Nombre de la categoría
+            </label>
+
+            <input type="text" id="valor-modal-universal" class="campo-base" maxlength="30">
+
+        </div>
+
+        <div class="acciones-modal-universal">
+
+            <button type="button" id="cancelar-modal-universal" class="boton-base boton-secundario">
+                Cancelar
+            </button>
+
+            <button type="button" id="confirmar-modal-universal" class="boton-base boton-primario">
+                Confirmar
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <script src="libs/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
