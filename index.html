@@ -499,7 +499,7 @@
                 </p>
 
             </div>
-            <form id="formulario-recurrente" hidden>
+            <form id="formulario-recurrente" autocomplete="off" hidden>
 
                 <h3 id="titulo-recurrente">
                     Nuevo movimiento recurrente
@@ -510,7 +510,7 @@
                 </label>
 
                 <input type="text" id="descripcion-recurrente" class="campo-base" placeholder="Ej. Netflix"
-                    maxlength="100" required>
+    maxlength="100" autocomplete="off" required>
 
                 <label for="cantidad-recurrente" class="etiqueta-campo">
                     Cantidad
@@ -800,7 +800,7 @@
 
             <h2>Registrar movimiento</h2>
 
-            <form id="formulario">
+            <form id="formulario" autocomplete="off">
 
                 <!-- TIPO DE MOVIMIENTO -->
 
@@ -897,7 +897,7 @@
                     </label>
 
                     <input type="text" id="descripcion" class="campo-base" placeholder="Añadir una descripción"
-                        maxlength="100">
+                        maxlength="100" autocomplete="off">
 
                     <small class="ayuda-descripcion">
                         Si se deja vacía, se utilizará el nombre de la categoría.
@@ -959,7 +959,7 @@
             <div class="buscador">
 
                 <input type="search" id="buscar-movimiento" class="campo-base" aria-label="Buscar movimiento"
-                    placeholder="Buscar movimiento...">
+    placeholder="Buscar movimiento..." autocomplete="off">
 
             </div>
             <div class="filtros">
