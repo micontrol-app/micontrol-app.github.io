@@ -1,7 +1,7 @@
 
 /* MICONTROL 2.0 - SERVICE WORKER */
 
-const CACHE_NAME = "micontrol-v12";
+const CACHE_NAME = "micontrol-v14";
 
 const ARCHIVOS = [
     "./index.html",
@@ -11,6 +11,9 @@ const ARCHIVOS = [
     "./icon-192.png",
     "./icon-512.png",
     "./privacidad.html",
+    "./aviso-legal.html",
+    "./terminos.html",
+    "./licencias.html",
     "./LICENCIAS-TERCEROS.txt",
     "./libs/chart.umd.min.js",
     "./libs/xlsx.full.min.js",

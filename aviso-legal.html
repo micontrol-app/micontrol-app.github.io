@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aviso legal | MiControl</title>
+    <link rel="icon" href="icon-192.png">
+
+    <script>
+        try {
+            const t = localStorage.getItem('tema');
+            if (t === 'oscuro' || t === 'claro') {
+                document.documentElement.dataset.tema = t;
+            }
+        } catch (e) { }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --fondo: #f3f5f9;
+            --tarjeta: #fff;
+            --texto: #17243a;
+            --suave: #475569;
+            --borde: #dce2eb;
+            --azul: #1d4ed8;
+            --icono: #dbeafe;
+        }
+
+        :root[data-tema=oscuro] {
+            color-scheme: dark;
+            --fondo: #0f172a;
+            --tarjeta: #1e293b;
+            --texto: #f1f5f9;
+            --suave: #cbd5e1;
+            --borde: #334155;
+            --azul: #93c5fd;
+            --icono: #1e3a5f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font: 16px/1.65 Arial, sans-serif;
+        }
+
+        main {
+            max-width: 820px;
+            margin: auto;
+            padding: 28px 20px 40px;
+        }
+
+        a {
+            color: var(--azul);
+            overflow-wrap: anywhere;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--azul);
+            outline-offset: 4px;
+        }
+
+        .volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .emblema {
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            background: var(--icono);
+            color: var(--azul);
+            border-radius: 20px;
+            margin: 0 auto 16px;
+        }
+
+        .emblema svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        h1 {
+            font-size: clamp(25px, 5vw, 36px);
+            line-height: 1.2;
+            margin: 0 0 10px;
+        }
+
+        header p,
+        footer {
+            color: var(--suave);
+        }
+
+        .tarjeta {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 0 0 14px;
+        }
+
+        .tarjeta h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+
+        .tarjeta svg {
+            color: var(--azul);
+            flex-shrink: 0;
+            width: 23px;
+            height: 23px;
+        }
+
+        .tarjeta p {
+            margin: 0;
+            color: var(--suave);
+        }
+
+        /* CONTACTO */
+
+        .contacto {
+            text-align: center;
+        }
+
+        .contacto h2 {
+            justify-content: center;
+        }
+
+        .correo-contacto {
+            font-weight: 600;
+            user-select: text;
+        }
+
+        .acciones-contacto {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .boton-contacto {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: var(--fondo);
+            color: var(--azul);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .boton-contacto:hover {
+            background: var(--icono);
+            border-color: var(--azul);
+        }
+
+        .boton-contacto svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        #estado-copia {
+            font-size: 13px;
+            color: var(--suave);
+        }
+
+        #estado-copia:not(:empty) {
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 18px 14px 28px;
+            }
+
+            .tarjeta {
+                padding: 18px;
+            }
+
+            .tarjeta h2 {
+                font-size: 17px;
+            }
+
+            header {
+                padding: 24px 0;
+            }
+
+            .acciones-contacto {
+                flex-direction: column;
+            }
+
+            .boton-contacto {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a class="volver" href="index.html">
+            ← Volver a MiControl
+        </a>
+
+        <header>
+            <div class="emblema">
+                <i data-lucide="shield-check" aria-hidden="true"></i>
+            </div>
+
+            <h1>Aviso legal</h1>
+            <p>Información sobre el titular y el servicio.</p>
+            <p>MiControl 2.0 · Borrador pendiente de revisión · 31/12/2026</p>
+        </header>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="user" aria-hidden="true"></i>1. Titular del sitio</h2>
+            <p>Titular previsto: Gilmer Hugo Ruiz Lovera, persona física en España. Contacto: contacto.micontrol@gmail.com. Sitio: https://micontrol-app.github.io/. [Validar identificación adicional y aplicación de la LSSI antes de publicar].</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="info" aria-hidden="true"></i>2. Finalidad del servicio</h2>
+            <p>MiControl es una herramienta gratuita de organización de ingresos, gastos y presupuestos. No presta servicios bancarios ni asesoramiento financiero, fiscal o jurídico.</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="book-open" aria-hidden="true"></i>3. Propiedad intelectual</h2>
+            <p>Los derechos sobre los contenidos y el código propio corresponden a sus respectivos titulares. Las bibliotecas de terceros se rigen por sus propias licencias, recogidas en <a href="LICENCIAS-TERCEROS.txt">Licencias de terceros</a>. Este aviso no modifica los derechos concedidos por dichas licencias.</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="hard-drive" aria-hidden="true"></i>4. Funcionamiento y disponibilidad</h2>
+            <p>Los registros se almacenan en el navegador. Se recomienda conservar copias de seguridad. El servicio puede sufrir interrupciones o errores. Estas advertencias no excluyen las responsabilidades que correspondan conforme a la ley.</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="shield-check" aria-hidden="true"></i>5. Privacidad</h2>
+            <p>Consulta la <a href="privacidad.html">política de privacidad</a> para conocer el tratamiento de datos y el almacenamiento local.</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2><i data-lucide="scale" aria-hidden="true"></i>6. Legislación y derechos</h2>
+            <p>El proyecto se gestiona desde España, sin perjuicio de las normas imperativas y los derechos que correspondan a los usuarios de otros países. [Revisar alcance internacional y requisitos relativos a menores].</p>
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section class="tarjeta contacto">
+            <h2>
+                <i data-lucide="mail" aria-hidden="true"></i>
+                ¿Tienes alguna duda?
+            </h2>
+
+            <p>
+                <a class="correo-contacto"
+                    id="correo-contacto"
+                    href="mailto:contacto.micontrol@gmail.com">
+                    contacto.micontrol@gmail.com
+                </a>
+            </p>
+
+            <div class="acciones-contacto">
+
+                <button type="button"
+                    class="boton-contacto"
+                    id="copiar-correo">
+                    <i data-lucide="copy" aria-hidden="true"></i>
+                    <span>Copiar correo</span>
+                </button>
+
+                <a class="boton-contacto"
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto.micontrol%40gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <i data-lucide="mail" aria-hidden="true"></i>
+                    Abrir Gmail
+                </a>
+
+            </div>
+
+            <p id="estado-copia" role="status" aria-live="polite"></p>
+        </section>
+
+        <footer>
+            MiControl · Tu dinero, bajo control.
+        </footer>
+    </main>
+
+    <script src="libs/lucide.min.js"></script>
+
+    <script>
+
+        /* ICONOS */
+
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        /* SINCRONIZAR APARIENCIA */
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'tema' || e.key === null) {
+                try {
+                    document.documentElement.dataset.tema =
+                        localStorage.getItem('tema') === 'oscuro'
+                            ? 'oscuro'
+                            : 'claro';
+                } catch (err) { }
+            }
+        });
+
+        /* COPIAR CORREO ELECTRÓNICO */
+
+        const botonCopiar = document.getElementById('copiar-correo');
+        const estadoCopia = document.getElementById('estado-copia');
+        const correo = document.getElementById('correo-contacto');
+
+        let temporizadorCopia;
+
+        botonCopiar.addEventListener('click', async function () {
+
+            clearTimeout(temporizadorCopia);
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    correo.textContent.trim()
+                );
+
+                botonCopiar.querySelector('span').textContent =
+                    'Correo copiado';
+
+                estadoCopia.textContent =
+                    'Dirección copiada correctamente.';
+
+            } catch (error) {
+
+                const seleccion = window.getSelection();
+
+                if (seleccion) {
+                    const rango = document.createRange();
+                    rango.selectNodeContents(correo);
+                    seleccion.removeAllRanges();
+                    seleccion.addRange(rango);
+                }
+
+                estadoCopia.textContent =
+                    'No se pudo copiar automáticamente. Copia la dirección manualmente.';
+            }
+
+            temporizadorCopia = setTimeout(function () {
+
+                botonCopiar.querySelector('span').textContent =
+                    'Copiar correo';
+
+                estadoCopia.textContent = '';
+
+            }, 4000);
+
+        });
+
+    </script>
+</body>
+
+</html>
