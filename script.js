@@ -999,7 +999,7 @@ formulario.addEventListener("submit", function (evento) {
     }
 
 
-    
+
     const editando = indiceEdicion !== null;
     const nuevosMovimientos = [...movimientos];
 
@@ -10900,3 +10900,208 @@ document.addEventListener("keydown", function (evento) {
         if (!modal.hidden && !modal.inert) document.getElementById(cancelar).click();
     }
 });
+
+
+/* ============================================
+   CONSENTIMIENTO DE ESTADÍSTICAS
+============================================ */
+
+const CLAVE_CONSENTIMIENTO_ESTADISTICAS =
+    "consentimientoEstadisticas";
+
+function obtenerConsentimientoEstadisticas() {
+    try {
+        return localStorage.getItem(
+            CLAVE_CONSENTIMIENTO_ESTADISTICAS
+        );
+    } catch (error) {
+        return null;
+    }
+}
+
+function guardarConsentimientoEstadisticas(decision) {
+    try {
+        localStorage.setItem(
+    CLAVE_CONSENTIMIENTO_ESTADISTICAS,
+    decision
+);
+
+document.dispatchEvent(
+    new Event("consentimiento-estadisticas-actualizado")
+);
+
+return true;
+    } catch (error) {
+        console.warn(
+            "No se pudo guardar la preferencia de privacidad."
+        );
+
+        return false;
+    }
+}
+
+function iniciarConsentimientoEstadisticas() {
+
+    const aviso = document.getElementById(
+        "aviso-estadisticas"
+    );
+
+    const aceptar = document.getElementById(
+        "aceptar-estadisticas"
+    );
+
+    const rechazar = document.getElementById(
+        "rechazar-estadisticas"
+    );
+
+    if (!aviso || !aceptar || !rechazar) return;
+
+    const consentimiento =
+        obtenerConsentimientoEstadisticas();
+
+    aviso.hidden =
+        consentimiento === "aceptado" ||
+        consentimiento === "rechazado";
+
+    aceptar.addEventListener("click", () => {
+
+        if (guardarConsentimientoEstadisticas("aceptado")) {
+            aviso.hidden = true;
+        }
+
+    });
+
+    rechazar.addEventListener("click", () => {
+
+        guardarConsentimientoEstadisticas("rechazado");
+
+        aviso.hidden = true;
+
+    });
+
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        iniciarConsentimientoEstadisticas
+    );
+} else {
+    iniciarConsentimientoEstadisticas();
+}
+
+
+/* ============================================
+   AJUSTES DE CONSENTIMIENTO DE ESTADÍSTICAS
+============================================ */
+
+function actualizarAjusteEstadisticas() {
+
+    const interruptor = document.getElementById(
+        "permitir-estadisticas"
+    );
+
+    const estado = document.getElementById(
+        "estado-consentimiento-estadisticas"
+    );
+
+    if (!interruptor || !estado) return;
+
+    const decision =
+        obtenerConsentimientoEstadisticas();
+
+    interruptor.checked = decision === "aceptado";
+
+    if (decision === "aceptado") {
+
+        estado.textContent = "Estado: aceptado";
+
+    } else if (decision === "rechazado") {
+
+        estado.textContent = "Estado: rechazado";
+
+    } else {
+
+        estado.textContent = "Estado: sin decidir";
+
+    }
+
+}
+
+function iniciarAjusteEstadisticas() {
+
+    const interruptor = document.getElementById(
+        "permitir-estadisticas"
+    );
+
+    const aviso = document.getElementById(
+        "aviso-estadisticas"
+    );
+
+    const aceptar = document.getElementById(
+        "aceptar-estadisticas"
+    );
+
+    const rechazar = document.getElementById(
+        "rechazar-estadisticas"
+    );
+
+    if (!interruptor) return;
+
+    actualizarAjusteEstadisticas();
+
+    interruptor.addEventListener("change", () => {
+
+        const decision = interruptor.checked
+            ? "aceptado"
+            : "rechazado";
+
+        const guardado =
+            guardarConsentimientoEstadisticas(decision);
+
+        if (guardado && aviso) {
+    aviso.hidden = true;
+}
+
+actualizarAjusteEstadisticas();
+
+if (!guardado) {
+    alert("No se pudo guardar la preferencia.");
+    return;
+}
+
+if (decision === "rechazado" &&
+    document.getElementById("cloudflare-analytics")) {
+    location.reload();
+}
+
+    });
+
+    if (aceptar) {
+        aceptar.addEventListener(
+            "click",
+            actualizarAjusteEstadisticas
+        );
+    }
+
+    if (rechazar) {
+        rechazar.addEventListener(
+            "click",
+            actualizarAjusteEstadisticas
+        );
+    }
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        iniciarAjusteEstadisticas
+    );
+
+} else {
+
+    iniciarAjusteEstadisticas();
+
+}

@@ -281,8 +281,40 @@
             </button>
 
             <input type="file" id="archivo-copia" accept=".json" hidden>
+<!-- CONFIGURACIÓN DE PRIVACIDAD -->
 
-            
+<h3>Privacidad</h3>
+
+<div class="ajuste-estadisticas">
+
+    <i data-lucide="chart-no-axes-column"
+       aria-hidden="true"></i>
+
+    <div class="texto-ajuste-estadisticas">
+        <strong>Estadísticas de visitas</strong>
+        <small>
+            Permitir estadísticas para mejorar MiControl.
+        </small>
+    </div>
+
+    <label class="interruptor-estadisticas">
+
+        <input type="checkbox"
+               id="permitir-estadisticas"
+               aria-label="Permitir estadísticas de visitas">
+
+        <span class="control-estadisticas"></span>
+
+    </label>
+
+</div>
+
+<p id="estado-consentimiento-estadisticas"
+   class="estado-consentimiento-estadisticas"
+   aria-live="polite">
+    Estado: sin decidir
+</p>
+
 <h3>Información legal</h3>
 
 <div class="grupo-informacion-legal">
@@ -1136,7 +1168,7 @@
             </form>
 
             <!-- LISTA DE METAS -->
-             
+
             <div id="lista-metas">
 
                 <div class="sin-metas">
@@ -1794,11 +1826,49 @@
         </div>
 
     </dialog>
+<!-- CONSENTIMIENTO DE ESTADÍSTICAS -->
+
+<section id="aviso-estadisticas"
+         class="aviso-estadisticas"
+         aria-labelledby="titulo-privacidad"
+         hidden>
+
+    <div class="cabecera-privacidad">
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+        <h2 id="titulo-privacidad">Tu privacidad importa</h2>
+    </div>
+
+    <p>
+    Con tu permiso, utilizamos Cloudflare Web Analytics
+    para conocer las visitas y mejorar MiControl.
+</p>
+
+<p>
+    Puedes rechazar las estadísticas sin perder
+    ninguna función de la aplicación.
+</p>
+
+    <a href="privacidad.html">
+        Política de privacidad
+    </a>
+
+    <div class="botones-consentimiento">
+
+        <button type="button" id="rechazar-estadisticas">
+            Rechazar estadísticas
+        </button>
+
+        <button type="button" id="aceptar-estadisticas">
+            Aceptar estadísticas
+        </button>
+
+    </div>
+
+</section>
 
     <script src="libs/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
-
-
+    <script src="analytics.js"></script>
 
 </body>
 
