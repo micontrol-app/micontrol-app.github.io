@@ -1,7 +1,7 @@
 
 /* MICONTROL 2.0 - SERVICE WORKER */
 
-const CACHE_NAME = "micontrol-v18";
+const CACHE_NAME = "micontrol-v19";
 
 const ARCHIVOS = [
     "./index.html",

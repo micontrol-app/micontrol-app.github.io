@@ -11525,3 +11525,11 @@ body.oscuro .texto-ajuste-estadisticas small,
 body.oscuro .estado-consentimiento-estadisticas {
     color: #cbd5e1;
 }
+
+/* Estadísticas de visitas desactivadas temporalmente */
+
+#aviso-estadisticas,
+.ajuste-estadisticas,
+#estado-consentimiento-estadisticas {
+    display: none !important;
+}
